@@ -189,7 +189,7 @@ const SUBTITLE_EDITOR_CSS = `
 const SubtitlePanel = (props) => {
 
     // Is this post type viewable... In the editor this seems to mean we can edit it (false for `wp_template` which is a hint we're in the site editor).
-    const { isVisible, postTypeSlug } = useSelect( ( select ) => {
+    const { isVisible, postTypeSlug, postId } = useSelect( ( select ) => {
 
         const postTypeSlug = select( editorStore ).getCurrentPostType();
 		const postType = select( coreStore ).getPostType( postTypeSlug );
@@ -197,11 +197,13 @@ const SubtitlePanel = (props) => {
 		return {
 			isVisible: postType?.viewable || false,
 			postTypeSlug: postTypeSlug || '', // We pass a default value so we can call useEntityProp without it choking on an undefined value.
+			postId: select( editorStore ).getCurrentPostId(),
 		};
 	}, [] );
 
     // Get/set the post meta using entity prop.
-    const [meta, setMeta] = useEntityProp('postType', postTypeSlug, 'meta');
+    // Pass the post ID explicitly: in the site editor, plugins render outside the post's entity context.
+    const [meta, setMeta] = useEntityProp('postType', postTypeSlug, 'meta', postId);
 
     const { container, titleStyles } = useSubtitleContainer();
 
