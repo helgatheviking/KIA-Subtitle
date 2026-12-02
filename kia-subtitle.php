@@ -4,7 +4,7 @@
  * Plugin URI: http://www.kathyisawesome.com/436/kia-subtitle/
  * Description: Adds a subtitle field to WordPress' Post editor
  * Author: Kathy Darling
- * Version: 4.1.0
+ * Version: 4.2.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author URI: http://www.kathyisawesome.com
@@ -49,7 +49,7 @@ class KIA_Subtitle {
 	 * @var KIA_Subtitle The single instance of the class
 	 * @since 1.6
 	 */
-	public $version = '4.1.0';
+	public $version = '4.2.0';
 
 	/**
 	 * @var int How many blocks that provide a post to their inner blocks (query loops) are currently rendering.
