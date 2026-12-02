@@ -17,10 +17,24 @@ if ( ! isset( $block->context['postId'] ) ) {
 }
 
 /**
- * The `$post` argument is intentionally omitted so that changes are reflected when previewing a post.
+ * The `$post` argument is normally omitted so that changes are reflected when previewing a post.
  * See: https://github.com/WordPress/gutenberg/pull/37622#issuecomment-1000932816.
+ *
+ * Outside a query loop on a non-singular view, the global post is just the first item in the list.
+ * Use the page backing the view (the WooCommerce shop page, the posts page) instead, and show nothing
+ * when no post backs the view (latest posts on the front page, term archives, search results).
  */
-$subtitle = get_the_subtitle();
+$post_id = null;
+$in_loop = isset( $block->context['queryId'] ) || KIA_Subtitle::is_in_post_context_block();
+if ( ! $in_loop && ! is_singular() ) {
+	$queried_object = get_queried_object();
+	if ( ! $queried_object instanceof WP_Post ) {
+		return '';
+	}
+	$post_id = $queried_object->ID;
+}
+
+$subtitle = get_the_subtitle( $post_id );
 
 if ( ! $subtitle ) {
 	return '';
@@ -34,7 +48,7 @@ if ( isset( $attributes['level'] ) ) {
 
 if ( isset( $attributes['isLink'] ) && $attributes['isLink'] ) {
 	$rel   = ! empty( $attributes['rel'] ) ? 'rel="' . esc_attr( $attributes['rel'] ) . '"' : '';
-	$subtitle = sprintf( '<a href="%1$s" target="%2$s" %3$s>%4$s</a>', esc_url( get_the_permalink( $block->context['postId'] ) ), esc_attr( $attributes['linkTarget'] ), $rel, $subtitle );
+	$subtitle = sprintf( '<a href="%1$s" target="%2$s" %3$s>%4$s</a>', esc_url( get_the_permalink( $post_id ?? $block->context['postId'] ) ), esc_attr( $attributes['linkTarget'] ), $rel, $subtitle );
 }
 
 $classes = array('subtitle');
