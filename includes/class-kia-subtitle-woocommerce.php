@@ -40,6 +40,70 @@ class KIA_Subtitle_WooCommerce {
 		add_filter( 'woocommerce_order_item_name', array( __CLASS__, 'order_item_name' ), 10, 2 );
 		add_action( 'woocommerce_email_before_order_table', array( __CLASS__, 'start_email_order_table' ), 10, 3 );
 		add_action( 'woocommerce_email_after_order_table', array( __CLASS__, 'end_email_order_table' ) );
+
+		// The separate bridge plugin is no longer needed.
+		if ( function_exists( 'kia_add_subtitle_to_single_product' ) ) {
+			self::remove_bridge_hooks();
+			add_action( 'admin_notices', array( __CLASS__, 'bridge_notice' ) );
+			add_action( 'network_admin_notices', array( __CLASS__, 'bridge_notice' ) );
+		}
+	}
+
+	/**
+	 * Remove the hooks of the KIA Subtitle + WooCommerce Bridge plugin so subtitles are not printed twice.
+	 *
+	 * The bridge adds its hooks when its file loads, before `plugins_loaded`, so they can be removed here.
+	 */
+	protected static function remove_bridge_hooks() {
+		remove_action( 'woocommerce_single_product_summary', 'kia_add_subtitle_to_single_product', 7 );
+		remove_action( 'woocommerce_shop_loop_item_title', 'kia_add_subtitle_to_loop_product', 20 );
+		remove_action( 'woocommerce_archive_description', 'kia_add_subtitle_to_shop' );
+		remove_filter( 'woocommerce_cart_item_name', 'kia_add_subtitle_to_cart_product', 10 );
+		remove_filter( 'woocommerce_order_item_name', 'kia_add_subtitle_to_order_product', 10 );
+	}
+
+	/**
+	 * Ask admins to deactivate the bridge plugin.
+	 *
+	 * The bridge is not deactivated automatically: changing another plugin's state without the admin
+	 * asking would be surprising, and with its hooks removed it does nothing.
+	 */
+	public static function bridge_notice() {
+
+		try {
+			$file = ( new ReflectionFunction( 'kia_add_subtitle_to_single_product' ) )->getFileName();
+		} catch ( ReflectionException $e ) {
+			return;
+		}
+
+		$plugin = plugin_basename( $file );
+
+		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$network = is_multisite() && is_plugin_active_for_network( $plugin );
+
+		// Network-activated plugins can only be deactivated from the network admin, and vice versa.
+		if ( $network !== is_network_admin() ) {
+			return;
+		}
+
+		if ( ! current_user_can( $network ? 'manage_network_plugins' : 'deactivate_plugin', $plugin ) ) {
+			return;
+		}
+
+		$url = wp_nonce_url(
+			( $network ? network_admin_url( 'plugins.php' ) : admin_url( 'plugins.php' ) ) . '?action=deactivate&plugin=' . rawurlencode( $plugin ),
+			'deactivate-plugin_' . $plugin
+		);
+
+		printf(
+			'<div class="notice notice-warning"><p>%1$s</p><p><a class="button button-primary" href="%2$s">%3$s</a></p></div>',
+			esc_html__( 'KIA Subtitle now includes WooCommerce support. The KIA Subtitle + WooCommerce Bridge plugin is deprecated and no longer does anything, so you can deactivate and delete it.', 'kia-subtitle' ),
+			esc_url( $url ),
+			esc_html__( 'Deactivate KIA Subtitle + WooCommerce Bridge', 'kia-subtitle' )
+		);
 	}
 
 	/**

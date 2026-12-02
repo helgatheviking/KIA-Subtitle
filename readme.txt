@@ -195,6 +195,7 @@ WPML now supports KIA Subtitle!
 = 4.2.0 =
 * Important: Requires PHP 7.4
 * New: WooCommerce support, merged from the KIA Subtitle + WooCommerce Bridge plugin. Shows the subtitle on the single product page, in shop loops and on the shop page with classic themes, and after product names in the cart, checkout, orders and emails. Use the `kia_subtitle_woocommerce_template_hooks`, `kia_subtitle_woocommerce_show_in_cart` and `kia_subtitle_woocommerce_show_in_orders` filters to switch parts off.
+* Deprecated: The KIA Subtitle + WooCommerce Bridge plugin. When it is active, its hooks are removed so subtitles are not shown twice, and admins are asked to deactivate it.
 * New: `kia_subtitle_post_context_blocks` filter to list blocks that display a specific post to their inner blocks, like a query loop.
 * Fix: Typing in the subtitle field had no effect when editing a page in the site editor.
 * Fix: On the WooCommerce shop archive, the Subtitle block shows the shop page's subtitle instead of the first product's. The same applies to the posts page.
