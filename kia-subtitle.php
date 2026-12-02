@@ -6,6 +6,7 @@
  * Author: Kathy Darling
  * Version: 4.1.0
  * Requires at least: 6.3
+ * Requires PHP: 7.4
  * Author URI: http://www.kathyisawesome.com
  * License: GPL3
  * Text Domain: kia-subtitle

@@ -3,6 +3,7 @@ Contributors: helgatheviking
 Donate link: https://www.paypal.me/kathyisawesome
 Tags: subtitle, simple
 Requires at least: 6.3
+Requires PHP: 7.4
 Tested up to: 7.1
 Stable tag: 4.1.0
 License: GPLv3 or later
