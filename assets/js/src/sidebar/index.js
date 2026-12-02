@@ -5,13 +5,17 @@ import { TextControl } from '@wordpress/components';
 import { PlainText, store as blockEditorStore } from '@wordpress/block-editor';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useEntityProp } from '@wordpress/core-data';
-import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
+import { PluginDocumentSettingPanel as EditorDocumentSettingPanel } from '@wordpress/editor';
+import { PluginDocumentSettingPanel as EditPostDocumentSettingPanel } from '@wordpress/edit-post';
 import { registerPlugin } from '@wordpress/plugins';
 import { createPortal, useEffect, useState } from '@wordpress/element';
 import { __ } from "@wordpress/i18n";
 import { store as coreStore } from '@wordpress/core-data';
 
 const editorStore = 'core/editor';
+
+// The panel moved to @wordpress/editor in WP 6.6; the @wordpress/edit-post export is deprecated.
+const PluginDocumentSettingPanel = EditorDocumentSettingPanel || EditPostDocumentSettingPanel;
 
 const TITLE_WRAPPER_SELECTOR = '.editor-visual-editor__post-title-wrapper, .edit-post-visual-editor__post-title-wrapper';
 const SUBTITLE_WRAPPER_CLASS = 'kia-subtitle-editor-wrapper';
