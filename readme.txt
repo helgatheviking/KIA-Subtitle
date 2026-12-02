@@ -192,6 +192,16 @@ WPML now supports KIA Subtitle!
 
 == Changelog ==
 
+= 4.2.0 =
+* Important: Requires PHP 7.4
+* New: `kia_subtitle_post_context_blocks` filter to list blocks that display a specific post to their inner blocks, like a query loop.
+* Fix: Typing in the subtitle field had no effect when editing a page in the site editor.
+* Fix: On the WooCommerce shop archive, the Subtitle block shows the shop page's subtitle instead of the first product's. The same applies to the posts page.
+* Fix: Outside a query loop, the Subtitle block no longer shows the first post's subtitle on archives, search results, or a front page that lists the latest posts.
+* Fix: The Subtitle admin column shows the subtitle of the correct post, escaped.
+* Fix: `KIA_Subtitle::is_wp_gte()` compared against a fixed version instead of the one passed in.
+* Update: Use `PluginDocumentSettingPanel` from `@wordpress/editor`, where it moved in WordPress 6.6.
+
 = 4.1.0 =
 * Important: Requires WordPress 6.3
 * New: Edit the subtitle directly beneath the post title in the block editor. The sidebar panel is used as a fallback when the title area is not available.
