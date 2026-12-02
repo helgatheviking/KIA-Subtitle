@@ -170,6 +170,12 @@ class KIA_Subtitle {
 		add_filter( 'render_block_data', array( $this, 'enter_post_context_block' ) );
 		add_filter( 'render_block', array( $this, 'leave_post_context_block' ), 10, 2 );
 
+		// WooCommerce compatibility.
+		if ( class_exists( 'WooCommerce' ) ) {
+			require_once __DIR__ . '/includes/class-kia-subtitle-woocommerce.php';
+			KIA_Subtitle_WooCommerce::init();
+		}
+
 	}
 
 	/**
