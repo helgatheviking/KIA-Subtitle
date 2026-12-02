@@ -323,7 +323,7 @@ class KIA_Subtitle {
 
 		$args = wp_parse_args( $new_args, $defaults );
 
-		$subtitle = $this->get_the_subtitle( $args['post_id'] );
+		$subtitle = (string) $this->get_the_subtitle( $args['post_id'] );
 
 		if ( strlen( $subtitle ) === 0 ) {
 			return;
@@ -532,9 +532,7 @@ class KIA_Subtitle {
 		}
 
 		// Check permissions.
-		if ( 'page' === $_POST['post_type'] && ! current_user_can( 'edit_page', $post_id ) ) {
-			return $post_id;
-		} else if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return $post_id;
 		}
 
@@ -616,8 +614,9 @@ class KIA_Subtitle {
 	public function column_value( $column_name, $post_id ) {
 		switch ( $column_name ) :
 			case 'subtitle' :
-				echo $sub = get_post_meta( get_the_ID(), 'kia_subtitle', true );
-				echo '<div class="hidden kia-subtitle-value">' . esc_html($sub) . '</div>';
+				$sub = get_post_meta( $post_id, 'kia_subtitle', true );
+				echo esc_html( $sub );
+				echo '<div class="hidden kia-subtitle-value">' . esc_html( $sub ) . '</div>';
 			break;
 		endswitch;
 	}
@@ -767,7 +766,7 @@ class KIA_Subtitle {
 	 */
 	public static function is_wp_gte( $version = '5.3' ) {
 		global $wp_version;
-		return version_compare( $wp_version, '4.3', '>=' );
+		return version_compare( $wp_version, $version, '>=' );
 	}
 
 	/**
