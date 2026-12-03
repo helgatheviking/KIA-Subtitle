@@ -42,9 +42,11 @@ The plugin provides a Subtitle block in the editor. In the post editor, this doe
 
 ## Template Tags ##
 
-The only place this plugin outputs the subtitle automatically is WooCommerce: on classic themes it hooks into WooCommerce's default product templates, and on all themes it adds the subtitle to product names in the cart, checkout, orders and emails. If your theme or custom code already shows the subtitle there, you can turn this off with the filters described under WooCommerce support below, for example `add_filter( 'kia_subtitle_woocommerce_template_hooks', '__return_false' );`.
+In general, this plugin does _not_ attempt to output the subtitle. With an infinite number of themes, it is not possible for us to support that. The onus is on the user to customize their theme accordingly. The plugin provides two template tags that can be used to customize your theme as desired.
 
-Everywhere else, this plugin does _not_ attempt to output the subtitle. With an infinite number of themes, it is not possible for us to support that. The onus is on the user to customize their theme accordingly. The plugin provides two template tags that can be used to customize your theme as desired.
+The only place this plugin outputs the subtitle automatically is WooCommerce's classic (PHP) templates: the single product page, shop loops and shop page on classic themes, the classic cart and checkout, and product names in orders and emails. It does not add the subtitle to WooCommerce blocks, such as the Product Collection, Single Product, Cart or Checkout blocks. In block templates, add the Subtitle block yourself via the Site Editor. 
+
+If your theme or custom code already shows the subtitle in the classic templates, you can turn this off with the filters described under WooCommerce support below, for example `add_filter( 'kia_subtitle_woocommerce_template_hooks', '__return_false' );`.
 
 ### the_subtitle() ###
 
