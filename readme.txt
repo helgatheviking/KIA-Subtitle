@@ -179,6 +179,24 @@ If you have wrapped the subtitle in an H2 tag with the class of subtitle like in
 
 Yes! WooCommerce support is built in since version 4.2.0, so the old bridge plugin is no longer needed. See the WooCommerce support section in the description.
 
+= Why do I see the subtitle twice on my WooCommerce products? =
+
+Since version 4.2.0, KIA Subtitle adds the subtitle to WooCommerce's default template hooks on classic themes. If you already show the subtitle another way, you'll get it twice. Common causes are:
+
+* Custom code in your theme's `functions.php` or a code snippets plugin, such as code copied from the old KIA Subtitle + WooCommerce Bridge plugin.
+* A theme (such as Ocean WP) or page builder that outputs the subtitle through its own WooCommerce hooks or templates.
+
+You can remove that custom code, or keep it and switch off KIA Subtitle's built-in output by adding this to your `functions.php`:
+`
+add_filter( 'kia_subtitle_woocommerce_template_hooks', '__return_false' );
+`
+
+That covers the single product page, shop loops and shop page. If the subtitle is also doubled in the cart, checkout, orders or emails, add these too:
+`
+add_filter( 'kia_subtitle_woocommerce_show_in_cart', '__return_false' );
+add_filter( 'kia_subtitle_woocommerce_show_in_orders', '__return_false' );
+`
+
 = Can I add the subtitle to the page title tag? =
 `
 function kia_add_subtitle_to_document_title( $parts ) {
