@@ -130,6 +130,15 @@ module.exports = function(grunt) {
 			files: {
 				'readme.md': 'readme.txt'
 			},
+			options: {
+				// Add the developer intro, which isn't in readme.txt, after the header fields.
+				post_convert: function( readme ) {
+					var dev = 'This is a developmental repo. Clone this repo and run `npm install && npm run release`  \n' +
+						'OR  \n' +
+						'[Download latest release](https://github.com/helgatheviking/KIA-Subtitle/releases/latest)\n\n';
+					return readme.replace( /(\*\*License URI:\*\*.*\n\n)/, '$1' + dev );
+				}
+			}
 		},
 	},
 	
