@@ -4,7 +4,7 @@
 **Tags:** subtitle, simple  
 **Requires at least:** 6.3  
 **Requires PHP:** 7.4  
-**Tested up to:** 7.1  
+**Tested up to:** 7.2  
 **Stable tag:** 4.2.0  
 **License:** GPLv3 or later  
 **License URI:** http://www.gnu.org/licenses/gpl-3.0.html  
